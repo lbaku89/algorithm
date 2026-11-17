@@ -1,51 +1,44 @@
 /**
- * @source https://school.programmers.co.kr/learn/courses/30/lessons/1844
+ * @problem https://school.programmers.co.kr/learn/courses/30/lessons/1844
  */
+
 function solution(maps) {
-  let [n, m] = [maps.length, maps[0].length];
-  let visited = Array(n)
-    .fill(null)
-    .map((_) => {
-      return Array(m).fill(false);
-    });
+  const [n, m] = [maps.length, maps[0].length];
+  const passed = new Array(n).fill(0).map((_) => new Array(m).fill(false));
 
-  let answer = -1;
-  let idx = 0;
-  let queue = [[0, 0, 1]];
+  passed[0][0] = true;
+  const q = [[0, 0, 1]];
 
-  // 동서남북
-  let dr = [0, 0, 1, -1];
-  let dc = [1, -1, 0, 0];
-  visited[0][0] = true;
-
-  while (idx < queue.length) {
-    let [r, c, cnt] = queue[idx++];
+  while (q.length) {
+    const [r, c, cnt] = q.shift();
 
     if (r === n - 1 && c === m - 1) {
-      answer = cnt;
-      break;
+      return cnt;
     }
 
+    const dr = [0, 0, -1, 1];
+    const dc = [1, -1, 0, 0];
+
     for (let i = 0; i <= 3; ++i) {
-      let nr = r + dr[i];
-      let nc = c + dc[i];
+      const nr = r + dr[i];
+      const nc = c + dc[i];
 
       if (nr < 0 || nr >= n || nc < 0 || nc >= m) {
         continue;
       }
 
-      if (maps[nr][nc] === 0) {
+      if (!maps[nr][nc]) {
         continue;
       }
 
-      if (visited[nr][nc]) {
+      if (passed[nr][nc]) {
         continue;
       }
 
-      visited[nr][nc] = true;
-      queue.push([nr, nc, cnt + 1]);
+      q.push([nr, nc, cnt + 1]);
+      passed[nr][nc] = true;
     }
   }
 
-  return answer;
+  return -1;
 }
